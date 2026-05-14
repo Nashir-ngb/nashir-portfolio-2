@@ -1,0 +1,12 @@
+{
+  "name": "nashir-portfolio-general",
+  "version": "1.0.0",
+  "description": "Nashir Ngoobi — General Internship Portfolio",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server ."
+  },
+  "keywords": ["portfolio", "internship"],
+  "author": "Nashir Ngoobi",
+  "license": "MIT"
+}

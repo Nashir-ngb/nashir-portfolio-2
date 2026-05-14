@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nashir Ngoobi — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --ink: #0f0e0c;
+      --paper: #f7f4ef;
+      --cream: #ede9e1;
+      --accent: #c8692a;
+      --accent2: #2a6ec8;
+      --muted: #7a766e;
+      --border: #d8d3c9;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+      --radius: 4px;
+      --gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem clamp(1.5rem, 5vw, 4rem);
+      background: rgba(247, 244, 239, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: .3s;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem clamp(1.5rem, 5vw, 4rem) 4rem;
+      gap: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200, 105, 42, 0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(42, 110, 200, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-text {
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 44ch;
+      line-height: 1.75;
+    }
+
+    .hero-ctas {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      transition: all .2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: #2a2a26;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeUp 1s .2s ease both;
+      position: relative;
+    }
+
+    .profile-frame {
+      width: min(380px, 90%);
+      aspect-ratio: 3/4;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 16px 20px 0 0 var(--cream), 16px 20px 0 2px var(--border);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      padding: .6rem 1rem;
+      border-radius: var(--radius);
+    }
+
+    /* ─── SECTOR STRIP ───────────────────────────────────── */
+    #sectors {
+      background: var(--ink);
+      padding: 3rem clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .sector-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: rgba(247, 244, 239, 0.4);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .sector-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    .sector-pill {
+      padding: .35rem .9rem;
+      border: 1px solid rgba(247, 244, 239, 0.18);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      color: rgba(247, 244, 239, 0.75);
+      letter-spacing: 0.04em;
+      transition: all .2s;
+      cursor: default;
+    }
+
+    .sector-pill:hover {
+      background: rgba(200, 105, 42, 0.25);
+      border-color: rgba(200, 105, 42, 0.5);
+      color: #fff;
+    }
+
+    .sector-pill.highlight {
+      background: rgba(200, 105, 42, 0.15);
+      border-color: rgba(200, 105, 42, 0.4);
+      color: var(--paper);
+    }
+
+    /* ─── SECTION SHARED ─────────────────────────────────── */
+    section {
+      padding: var(--gap) clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .8rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 3rem;
+      font-size: 1.02rem;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    #about {
+      background: var(--cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .about-block h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+    }
+
+    .about-block p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .value-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .value-icon {
+      font-size: 1.5rem;
+      margin-bottom: .5rem;
+    }
+
+    .value-card h4 {
+      font-size: .85rem;
+      font-weight: 500;
+      margin-bottom: .25rem;
+    }
+
+    .value-card p {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ─── SKILLS ─────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      background: var(--paper);
+      transition: box-shadow .2s;
+    }
+
+    .skill-card:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+    }
+
+    .skill-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: .75rem;
+    }
+
+    .skill-card h3 {
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    .tag {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: .2rem .55rem;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    /* ─── EXPERIENCE ─────────────────────────────────────── */
+    #experience {
+      background: var(--cream);
+    }
+
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+    }
+
+    .exp-meta {
+      padding-top: .2rem;
+    }
+
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: .3rem;
+    }
+
+    .exp-org {
+      font-size: .82rem;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+
+    .exp-date {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: .4rem;
+      letter-spacing: .06em;
+    }
+
+    .exp-desc {
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    /* ─── RESEARCH ───────────────────────────────────────── */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pub-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      background: var(--paper);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: start;
+      transition: box-shadow .2s;
+    }
+
+    .pub-card:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+    }
+
+    .pub-icon {
+      font-size: 1.75rem;
+      line-height: 1;
+      padding-top: .1rem;
+    }
+
+    .pub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      background: rgba(200, 105, 42, .1);
+      color: var(--accent);
+      border-radius: var(--radius);
+      padding: .2rem .55rem;
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      margin-bottom: .6rem;
+    }
+
+    .pub-card h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: .4rem;
+    }
+
+    .pub-card h3 a {
+      transition: color .2s;
+    }
+
+    .pub-card h3 a:hover {
+      color: var(--accent);
+    }
+
+    .pub-meta {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: .75rem;
+    }
+
+    .pub-stats {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .pub-stat {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .pub-stat strong {
+      color: var(--ink);
+    }
+
+    .ongoing {
+      margin-top: 2.5rem;
+    }
+
+    .ongoing h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .ongoing-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .ongoing-list li {
+      display: flex;
+      align-items: baseline;
+      gap: .6rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .ongoing-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-size: .8rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── GALLERY ────────────────────────────────────────── */
+    #gallery {
+      background: var(--cream);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(15, 14, 12, .7));
+      color: #fff;
+      padding: 1.5rem .75rem .75rem;
+      font-size: .75rem;
+      letter-spacing: .05em;
+      transform: translateY(100%);
+      transition: transform .3s;
+    }
+
+    .gallery-item:hover .gallery-caption {
+      transform: translateY(0);
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────── */
+    #contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: .9rem;
+      transition: all .2s;
+      background: var(--paper);
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .contact-link-icon {
+      font-size: 1.1rem;
+    }
+
+    .contact-aside {
+      background: var(--ink);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      color: var(--paper);
+    }
+
+    .contact-aside h3 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .contact-aside p {
+      color: rgba(247, 244, 239, .6);
+      font-size: .9rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .avail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(42, 200, 90, .12);
+      border: 1px solid rgba(42, 200, 90, .3);
+      color: #5de08a;
+      border-radius: var(--radius);
+      padding: .4rem .8rem;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .avail-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5de08a;
+      animation: pulse 2s infinite;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: .75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      letter-spacing: .04em;
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .4;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      #hero {
+        grid-template-columns: 1fr;
+        padding-top: 6rem;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .profile-frame {
+        width: min(280px, 90%);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: .5rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #contact {
+        grid-template-columns: 1fr;
+      }
+
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem;
+        gap: 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAV ──────────────────────────────────────────────── -->
+  <nav>
+    <a href="#hero" class="nav-logo">Nashir Ngoobi</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ──────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Internship Candidate · Open to Opportunities</p>
+      <h1 class="hero-name">Nashir<br><em>Ngoobi</em></h1>
+      <p class="hero-sub">
+        BBA student specialising in Business Analytics &amp; Strategic Management.
+        Published researcher, social entrepreneur, and data-driven problem solver
+        ready to contribute across business functions.
+      </p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn btn-primary">View Experience ↓</a>
+        <a href="mailto:nashirngb@gmail.com" class="btn btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">3.75</div>
+          <div class="stat-label">CGPA · Dean's List every semester</div>
+        </div>
+        <div>
+          <div class="stat-val">2</div>
+          <div class="stat-label">Peer-reviewed publications</div>
+        </div>
+        <div>
+          <div class="stat-val">3+</div>
+          <div class="stat-label">Leadership roles held</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="profile-frame">
+        <img src="images/profile.jpg" alt="Nashir Ngoobi" />
+      </div>
+      <div class="profile-badge">BBA · Business Analytics</div>
+    </div>
+  </section>
+
+  <!-- ─── SECTOR STRIP ───────────────────────────────────────── -->
+  <div id="sectors">
+    <p class="sector-label">Open to internships across sectors</p>
+    <div class="sector-grid">
+      <span class="sector-pill highlight">Business Analytics</span>
+      <span class="sector-pill highlight">Operations</span>
+      <span class="sector-pill highlight">Project Management</span>
+      <span class="sector-pill highlight">Marketing &amp; Communications</span>
+      <span class="sector-pill">Accounting / Finance</span>
+      <span class="sector-pill">Admin / Human Resources</span>
+      <span class="sector-pill">Financial Services &amp; Banking</span>
+      <span class="sector-pill">Information Technology</span>
+      <span class="sector-pill">Customer Service</span>
+      <span class="sector-pill">Supply Chain &amp; Logistics</span>
+      <span class="sector-pill">Product Management</span>
+      <span class="sector-pill">Sales</span>
+      <span class="sector-pill">Retail</span>
+      <span class="sector-pill">Creative</span>
+      <span class="sector-pill">Sciences</span>
+      <span class="sector-pill">Hospitality</span>
+      <span class="sector-pill">Food &amp; Beverage</span>
+      <span class="sector-pill">Building / Construction</span>
+      <span class="sector-pill">Manufacturing</span>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ─── ABOUT ──────────────────────────────────────────────── -->
+  <section id="about">
+    <p class="section-tag">About</p>
+    <h2 class="section-title">Who I am</h2>
+    <div class="about-grid">
+      <div class="about-blocks">
+        <div class="about-block reveal">
+          <h3>Education</h3>
+          <p>Bachelor of Business Administration (Hons) in Business Analytics &amp; Strategic Management, Albukhary
+            International University, Malaysia. CGPA 3.75, on the Dean's List every semester. Diploma in Refrigeration
+            &amp;
+            Air Conditioning Engineering, Kyambogo University, Uganda (CGPA 4.32).</p>
+        </div>
+        <div class="about-block reveal">
+          <h3>Background</h3>
+          <p>Originally from Uganda, now based in Alor Setar, Malaysia. Fluent in English, Swahili, and Luganda. Former
+            service technician turned business strategist and data analyst, bringing a rare mix of technical grounding
+            and business acumen.</p>
+        </div>
+        <div class="about-block reveal">
+          <h3>Drive</h3>
+          <p>Having witnessed firsthand the barriers young people in Uganda face accessing quality education and
+            economic opportunity, I am committed to building solutions, through data, strategy, and community, that
+            create measurable impact.</p>
+        </div>
+      </div>
+      <div class="value-grid reveal">
+        <div class="value-card">
+          <div class="value-icon">📊</div>
+          <h4>Analytical Thinking</h4>
+          <p>Turn raw data into actionable insight using Python, Power BI, and EDA.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>Stakeholder Management</h4>
+          <p>Coordinate across teams and communities in diverse, multicultural settings.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📝</div>
+          <h4>Research &amp; Writing</h4>
+          <p>Published researcher producing evidence-based reports and policy briefs.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌍</div>
+          <h4>Global Perspective</h4>
+          <p>Lived and worked across Uganda and Malaysia; comfortable in cross-cultural contexts.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🏗️</div>
+          <h4>Technical Foundation</h4>
+          <p>Engineering diploma background adds structured problem-solving to every challenge.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🚀</div>
+          <h4>Entrepreneurial</h4>
+          <p>Co-founded Afrisorce — from zero to active programme delivery across Africa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ─── SKILLS ─────────────────────────────────────────────── -->
+  <section id="skills">
+    <p class="section-tag">Skills</p>
+    <h2 class="section-title">What I bring</h2>
+    <p class="section-intro">A cross-functional skill set developed through formal study, research, leadership, and
+      hands-on field experience.</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">📈</div>
+        <h3>Business &amp; Strategy</h3>
+        <div class="skill-tags">
+          <span class="tag">Strategic Planning</span>
+          <span class="tag">Business Analytics</span>
+          <span class="tag">Market Research</span>
+          <span class="tag">Competitive Analysis</span>
+          <span class="tag">Report Writing</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🧮</div>
+        <h3>Data &amp; Analytics</h3>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Excel</span>
+          <span class="tag">EDA</span>
+          <span class="tag">Data Visualisation</span>
+          <span class="tag">Dashboard Design</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🗂️</div>
+        <h3>Operations &amp; Admin</h3>
+        <div class="skill-tags">
+          <span class="tag">Project Coordination</span>
+          <span class="tag">Data Entry &amp; Management</span>
+          <span class="tag">Scheduling</span>
+          <span class="tag">Record Keeping</span>
+          <span class="tag">M&amp;E</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">📣</div>
+        <h3>Marketing &amp; Comms</h3>
+        <div class="skill-tags">
+          <span class="tag">Digital Marketing</span>
+          <span class="tag">Content Creation</span>
+          <span class="tag">Social Media</span>
+          <span class="tag">Stakeholder Comms</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🔬</div>
+        <h3>Research</h3>
+        <div class="skill-tags">
+          <span class="tag">Academic Writing</span>
+          <span class="tag">Thematic Analysis</span>
+          <span class="tag">Secondary Data</span>
+          <span class="tag">Policy Briefs</span>
+          <span class="tag">Literature Review</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🛡️</div>
+        <h3>Certifications</h3>
+        <div class="skill-tags">
+          <span class="tag">EDA · Certified</span>
+          <span class="tag">Power BI · Certified</span>
+          <span class="tag">Python · Certified</span>
+          <span class="tag">Digital Marketing</span>
+          <span class="tag">Cyber Security</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🤲</div>
+        <h3>People &amp; Leadership</h3>
+        <div class="skill-tags">
+          <span class="tag">Mentoring</span>
+          <span class="tag">Event Management</span>
+          <span class="tag">Community Engagement</span>
+          <span class="tag">Team Coordination</span>
+          <span class="tag">Student Welfare</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🌐</div>
+        <h3>Languages</h3>
+        <div class="skill-tags">
+          <span class="tag">English — Fluent</span>
+          <span class="tag">Swahili — Fluent</span>
+          <span class="tag">Luganda — Fluent</span>
+          <span class="tag">Malay — Beginner</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ─── EXPERIENCE ─────────────────────────────────────────── -->
+  <section id="experience">
+    <p class="section-tag">Experience</p>
+    <h2 class="section-title">What I've done</h2>
+    <p class="section-intro">Hands-on roles spanning social entrepreneurship, programme delivery, data operations, and
+      community leadership.</p>
+
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-role">Co-Founder</div>
+          <div class="exp-org">Afrisorce — 3 Zero Club, AIU</div>
+          <div class="exp-date">Jan 2026 – Present</div>
+        </div>
+        <div>
+          <p class="exp-desc">Co-founded a youth-focused social innovation initiative delivering digital skills
+            training, entrepreneurship development, and startup support across Africa. Lead strategy, partnerships, and
+            programme delivery to equip young Africans with tools to participate in the digital economy.
+            Responsibilities span planning, stakeholder engagement, budgeting, and reporting.</p>
+          <div class="exp-tags">
+            <span class="tag">Strategy</span>
+            <span class="tag">Programme Design</span>
+            <span class="tag">Partnerships</span>
+            <span class="tag">Digital Skills</span>
+            <span class="tag">Youth Development</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-role">CERTE Mentor</div>
+          <div class="exp-org">Fugee Malaysia</div>
+          <div class="exp-date">Oct 2025 – Present</div>
+        </div>
+        <div>
+          <p class="exp-desc">Recalled for Cohort 13 based on outstanding performance in Cohort 12. Delivered structured
+            academic mentoring to refugee students, monitored learner progress, and collaborated with teachers to
+            identify students needing additional support. Managed scheduling, session documentation, and stakeholder
+            coordination across two cohorts.</p>
+          <div class="exp-tags">
+            <span class="tag">Mentoring</span>
+            <span class="tag">Programme Delivery</span>
+            <span class="tag">M&amp;E</span>
+            <span class="tag">Stakeholder Coordination</span>
+            <span class="tag">Reporting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-role">President</div>
+          <div class="exp-org">Ugandan Students' Community, AIU</div>
+          <div class="exp-date">Jan 2025 – Present</div>
+        </div>
+        <div>
+          <p class="exp-desc">Lead initiatives for 20+ students, organise cultural and networking events, establish peer
+            support systems, and represent the student body in university forums. Manage community communications,
+            logistics, and welfare, skills directly transferable to HR, admin, and operations roles.</p>
+          <div class="exp-tags">
+            <span class="tag">Leadership</span>
+            <span class="tag">Event Management</span>
+            <span class="tag">Student Welfare</span>
+            <span class="tag">Community Relations</span>
+            <span class="tag">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-role">Data Entry Volunteer</div>
+          <div class="exp-org">Scholarship Unit, AIU</div>
+          <div class="exp-date">2025</div>
+        </div>
+        <div>
+          <p class="exp-desc">Digitised Ugandan applicants' data for the university scholarship unit, ensuring accuracy
+            and timely processing for selection. Applied attention to detail, data quality standards, and administrative
+            protocols in a high-stakes institutional setting.</p>
+          <div class="exp-tags">
+            <span class="tag">Data Management</span>
+            <span class="tag">Administrative</span>
+            <span class="tag">Accuracy</span>
+            <span class="tag">Records</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-role">Service Technician</div>
+          <div class="exp-org">Smartec Electronics, Uganda</div>
+          <div class="exp-date">Prior to 2023</div>
+        </div>
+        <div>
+          <p class="exp-desc">Diagnosed, serviced, and repaired refrigeration and air conditioning systems for
+            residential and commercial clients. Managed spare parts inventory, prepared job reports, and liaised
+            directly with clients, developing strong customer service, technical documentation, and logistics skills.
+          </p>
+          <div class="exp-tags">
+            <span class="tag">Technical Operations</span>
+            <span class="tag">Customer Service</span>
+            <span class="tag">Inventory</span>
+            <span class="tag">Reporting</span>
+            <span class="tag">Field Work</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ─── RESEARCH ───────────────────────────────────────────── -->
+  <section id="research">
+    <p class="section-tag">Research &amp; Publications</p>
+    <h2 class="section-title">Academic contributions</h2>
+    <p class="section-intro">Published across international journals, demonstrating capacity for rigorous analysis,
+      academic writing, and evidence synthesis.</p>
+
+    <div class="pub-list">
+      <div class="pub-card reveal">
+        <div class="pub-icon">📄</div>
+        <div>
+          <div class="pub-badge">✓ Open Access — Springer Nature</div>
+          <h3><a href="https://doi.org/10.1007/s44217-025-01023-2" target="_blank" rel="noopener">The State of Girl
+              Child Education in Uganda and the Path Forward ↗</a></h3>
+          <p class="pub-meta">Ngoobi, N., Chokufa, S.L., &amp; Khan, F. — <em>Discover Education</em>, Vol. 5, Art. 76
+            (2026) · DOI: 10.1007/s44217-025-01023-2</p>
+          <div class="pub-stats">
+            <div class="pub-stat"><strong>1,950+</strong> accesses</div>
+            <div class="pub-stat"><strong>1</strong> citation</div>
+            <div class="pub-stat"><strong>8</strong> Altmetric</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-icon">📄</div>
+        <div>
+          <h3><a
+              href="https://www.researchgate.net/profile/Rivaldo-Hungwe/publication/389739653_Investigating_the_main_drivers_of_inflation_and_policy_measures_for_controlling_inflation_in_Sudan/links/67d0ac207c5b5569dcb99933/Investigating-the-main-drivers-of-inflation-and-policy-measures-for-controlling-inflation-in-Sudan.pdf"
+              target="_blank" rel="noopener">Investigating the Main Drivers of Inflation and Policy Measures for
+              Controlling Inflation in Sudan ↗</a></h3>
+          <p class="pub-meta">Nashir, N., Hungwe, R., &amp; Guemou, P. — <em>Global Journal of Human Social Sciences
+              Research</em>, 4(1), 19–39 (2024)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ongoing reveal">
+      <h3>Ongoing Research</h3>
+      <ul class="ongoing-list">
+        <li>Gamified Learning in Higher Education: Effects on Student Motivation and Performance</li>
+        <li>Air Pollution and Gendered Outcomes in Africa: CO₂, Female Life Expectancy and Education</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ─── GALLERY ─────────────────────────────────────────────── -->
+  <section id="gallery">
+    <p class="section-tag">Gallery</p>
+    <h2 class="section-title">Moments in action</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="images/CERTE mentoring.jpg" alt="CERTE Mentoring" />
+        <div class="gallery-caption">CERTE Mentoring</div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="images/Afrisorce.jpeg" alt="Afrisorce Programme" />
+        <div class="gallery-caption">Afrisorce Programme</div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="images/Leadership Event.JPG" alt="Leadership Event" />
+        <div class="gallery-caption">Leadership Event</div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="images/Community.jpeg" alt="Community Work" />
+        <div class="gallery-caption">Community Work</div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="images/Academic.jpeg" alt="Research / Academic" />
+        <div class="gallery-caption">Research / Academic</div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="images/Other.jpg" alt="Other" />
+        <div class="gallery-caption">Other</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ─── CONTACT ─────────────────────────────────────────────── -->
+  <section id="contact">
+    <div>
+      <p class="section-tag">Contact</p>
+      <h2 class="section-title">Get in touch</h2>
+      <p style="color:var(--muted); margin-bottom:1rem; font-size:.95rem;">Open to internship opportunities across all
+        sectors. Feel free to reach out via any of the channels below.</p>
+      <div class="contact-links">
+        <a href="mailto:nashirngb@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          <span>nashirngb@gmail.com</span>
+        </a>
+        <a href="tel:+60176547946" class="contact-link">
+          <span class="contact-link-icon">📞</span>
+          <span>+6(0)-176-547-946</span>
+        </a>
+        <a href="https://www.linkedin.com/in/nashir-ngoobi-7a0047213" target="_blank" rel="noopener"
+          class="contact-link">
+          <span class="contact-link-icon">🔗</span>
+          <span>LinkedIn — Nashir Ngoobi</span>
+        </a>
+        <a href="https://orcid.org/0009-0007-5451-599X" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-icon">🎓</span>
+          <span>ORCID — Research Profile</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-aside reveal">
+      <div class="avail-badge">
+        <div class="avail-dot"></div> Available for internships
+      </div>
+      <h3 style="margin-top:1.25rem;">Let's build something worth talking about.</h3>
+      <p>Whether you need someone to analyse data, coordinate a project, support HR processes, run marketing campaigns,
+        or contribute to research — I bring structure, curiosity, and commitment to every role.</p>
+      <p style="margin-bottom:0;">Based in Malaysia. Available to start immediately. Open to remote, hybrid, or on-site
+        arrangements.</p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    Nashir Ngoobi · Albukhary International University, Malaysia · Internship Portfolio
+  </footer>
+
+  <!-- ─── JS ──────────────────────────────────────────────────── -->
+  <script>
+    // Mobile nav
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+
+</body>
+
+</html>
